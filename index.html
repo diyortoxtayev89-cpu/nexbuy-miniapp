@@ -2,73 +2,37 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>NEXBUY | Digital Market</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#071426;color:#fff;
- font-family:Arial,sans-serif;
- padding:18px 16px 95px;
- min-height:100vh;
-}
+body{background:#071426;color:#fff;font-family:Arial,sans-serif;padding:18px 16px 95px;min-height:100vh}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:#36aaff}
 .profile{background:#132b45;padding:10px 14px;border-radius:14px;color:#b9dfff}
-.balance{
- background:linear-gradient(120deg,#1263a8,#153c70);
- border:1px solid #398fd1;border-radius:22px;
- padding:22px;margin-bottom:22px;
- box-shadow:0 10px 35px #001b3880;
-}
+.balance{background:linear-gradient(120deg,#1263a8,#153c70);border:1px solid #398fd1;border-radius:22px;padding:22px;margin-bottom:22px;box-shadow:0 10px 35px #001b3880}
 .small{font-size:12px;color:#c4e5ff}
 .amount{font-size:30px;font-weight:800;margin:9px 0 17px}
 .actions{display:flex;gap:10px}
 button{border:0;cursor:pointer;font-weight:bold}
-.action{
- flex:1;padding:12px;border-radius:12px;
- background:#e9f5ff;color:#07518b;
-}
+.action{flex:1;padding:12px;border-radius:12px;background:#e9f5ff;color:#07518b}
 h2{font-size:19px;margin:23px 0 14px}
 .categories{display:flex;gap:9px;overflow:auto;padding-bottom:7px}
-.cat{
- padding:11px 16px;border-radius:30px;
- background:#122940;color:#b7d9f5;white-space:nowrap;
-}
-.cat.active{background:#168ce0;color:white}
+.cat{padding:11px 16px;border-radius:30px;background:#122940;color:#b7d9f5;white-space:nowrap}
+.cat.active{background:#168ce0;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.product{
- background:linear-gradient(145deg,#142e49,#0d2036);
- border:1px solid #244765;border-radius:18px;
- padding:13px;min-width:0;
-}
-.game-icon{
- height:100px;border-radius:13px;
- background:linear-gradient(135deg,#1d6093,#10253e);
- display:flex;align-items:center;justify-content:center;
- font-size:43px;margin-bottom:12px;
-}
-.product h3{font-size:15px;margin-bottom:6px}
-.product p{font-size:12px;color:#a7c5df;margin-bottom:12px}
+.product{background:linear-gradient(145deg,#142e49,#0d2036);border:1px solid #244765;border-radius:18px;padding:13px;min-width:0}
+.game-icon{height:100px;border-radius:13px;background:linear-gradient(135deg,#1d6093,#10253e);display:flex;align-items:center;justify-content:center;font-size:43px;margin-bottom:12px}
+.product h3{font-size:15px;margin-bottom:10px;min-height:36px}
 .price{font-size:15px;color:#6cc4ff;font-weight:bold;margin-bottom:12px}
-.buy{
- width:100%;padding:11px;border-radius:11px;
- background:#168ce0;color:white;
-}
-.nav{
- position:fixed;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- padding:14px 5px calc(14px + env(safe-area-inset-bottom));
- background:#0c2035;border-top:1px solid #25445f;
-}
+.buy{width:100%;padding:11px;border-radius:11px;background:#168ce0;color:#fff}
+.empty{grid-column:1/3;text-align:center;color:#a7c5df;padding:30px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom));background:#0c2035;border-top:1px solid #25445f}
 .nav button{background:none;color:#8aaac7;font-size:12px}
 .nav button.active{color:#48b7ff}
-#notice{
- display:none;position:fixed;bottom:85px;left:16px;right:16px;
- padding:14px;background:#17466d;border-radius:13px;text-align:center;
-}
+#notice{display:none;position:fixed;bottom:85px;left:16px;right:16px;padding:14px;background:#17466d;border-radius:13px;text-align:center}
 </style>
 </head>
 <body>
@@ -79,86 +43,137 @@ h2{font-size:19px;margin:23px 0 14px}
 
 <section class="balance">
  <div class="small">MENING BALANSIM</div>
- <div class="amount">0 so'm</div>
+ <div class="amount" id="amount">0 so’m</div>
  <div class="actions">
-  <button class="action" onclick="notify('Balans to‘ldirish tez orada ulanadi')">＋ To‘ldirish</button>
-  <button class="action" onclick="notify('Yordam xizmati')">Yordam</button>
+  <button class="action" id="top">＋ To‘ldirish</button>
+  <button class="action" onclick="notify('Yordam: adminga yozing')">Yordam</button>
  </div>
 </section>
 
 <h2>❄️ Kategoriyalar</h2>
 <div class="categories">
- <button class="cat active" onclick="filter('all',this)">Hammasi</button>
- <button class="cat" onclick="filter('game',this)">O‘yinlar</button>
- <button class="cat" onclick="filter('service',this)">Servislar</button>
+ <button class="cat active" data-f="all">Hammasi</button>
+ <button class="cat" data-f="game">O‘yinlar</button>
+ <button class="cat" data-f="service">Servislar</button>
 </div>
 
-<h2>🔥 Mashhur mahsulotlar</h2>
-<div class="grid" id="products">
- <article class="product" data-type="game">
-  <div class="game-icon">🎮</div>
-  <h3>PUBG Mobile</h3>
-  <p>UC to‘plamlari</p>
-  <div class="price">Narxni tanlang</div>
-  <button class="buy" onclick="notify('PUBG Mobile katalogi tez orada ulanadi')">Tanlash</button>
- </article>
- <article class="product" data-type="game">
-  <div class="game-icon">💎</div>
-  <h3>Free Fire</h3>
-  <p>Diamond to‘plamlari</p>
-  <div class="price">Narxni tanlang</div>
-  <button class="buy" onclick="notify('Free Fire katalogi tez orada ulanadi')">Tanlash</button>
-   </article>
- <article class="product" data-type="game">
-  <div class="game-icon">⚔️</div>
-  <h3>Mobile Legends</h3>
-  <p>Diamond to‘plamlari</p>
-  <div class="price">Narxni tanlang</div>
-  <button class="buy" onclick="notify('Mobile Legends katalogi tez orada ulanadi')">Tanlash</button>
- </article>
- <article class="product" data-type="service">
-  <div class="game-icon">⭐</div>
-  <h3>Telegram Stars</h3>
-  <p>Stars to‘plamlari</p>
-  <div class="price">Narxni tanlang</div>
-  <button class="buy" onclick="notify('Telegram Stars katalogi tez orada ulanadi')">Tanlash</button>
- </article>
-</div>
+<h2>🔥 Mahsulotlar</h2>
+<div class="grid" id="products"></div>
 
 <div id="notice"></div>
 
 <nav class="nav">
  <button class="active" onclick="notify('Bosh sahifa')">🏠<br>Bosh sahifa</button>
- <button onclick="notify('Buyurtmalar tarixi tez orada ulanadi')">📋<br>Tarix</button>
+ <button onclick="notify('Tarix: botdagi 📜 Tarix tugmasida')">📋<br>Tarix</button>
  <button onclick="notify('Arxiv tez orada ulanadi')">📦<br>Arxiv</button>
  <button onclick="notify('Sozlamalar tez orada ulanadi')">⚙️<br>Sozlamalar</button>
 </nav>
 
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){
- tg.ready();
- tg.expand();
- const user=tg.initDataUnsafe?.user;
- if(user){
-  document.getElementById('username').textContent=
-   user.first_name || 'Foydalanuvchi';
- }
+var tg = window.Telegram && window.Telegram.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (user && user.first_name) {
+    document.getElementById("username").textContent = user.first_name;
+  }
 }
-function notify(message){
- const n=document.getElementById('notice');
- n.textContent=message;
- n.style.display='block';
- clearTimeout(window.noticeTimer);
- window.noticeTimer=setTimeout(()=>n.style.display='none',2500);
+
+function decode() {
+  try {
+    var q = new URLSearchParams(location.search).get("d");
+    if (!q) return null;
+    var s = q.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); });
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch (e) { return null; }
 }
-function filter(type,button){
- document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
- button.classList.add('active');
- document.querySelectorAll('.product').forEach(p=>{
-  p.style.display=type==='all'||p.dataset.type===type?'block':'none';
- });
+
+var demo = { b: 15000, p: [[1, "PUBG 60 UC", 4000], [2, "Free Fire 100 olmos", 3000], [3, "Mobile Legends 86 olmos", 5000], [4, "Telegram Stars 50", 12000]] };
+var data = decode() || demo;
+var balance = data.b || 0;
+var products = data.p || [];
+
+function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so’m"; }
+function typeOf(name) { return /stars|premium|steam|bigo/i.test(name) ? "service" : "game"; }
+function iconOf(name) {
+  if (/pubg/i.test(name)) return "🎮";
+  if (/free ?fire/i.test(name)) return "💎";
+  if (/legends/i.test(name)) return "⚔️";
+  if (/stars/i.test(name)) return "⭐";
+  if (/premium/i.test(name)) return "👑";
+  return "🎁";
 }
+
+document.getElementById("amount").textContent = money(balance);
+
+function notify(message) {
+  var n = document.getElementById("notice");
+  n.textContent = message;
+  n.style.display = "block";
+  clearTimeout(window.noticeTimer);
+  window.noticeTimer = setTimeout(function () { n.style.display = "none"; }, 2500);
+}
+
+function send(obj) {
+  if (tg) { tg.sendData(JSON.stringify(obj)); }
+  else { notify("Bu faqat Telegram ichida ishlaydi"); }
+}
+
+function pick(p) {
+  if (p[2] > balance) { notify("Balans yetarli emas. Avval to‘ldiring."); return; }
+  var text = p[1] + " - " + money(p[2]) + ". Sotib olasizmi?";
+  if (tg && tg.showConfirm) {
+    tg.showConfirm(text, function (ok) { if (ok) send({ pid: p[0] }); });
+  } else if (confirm(text)) {
+    send({ pid: p[0] });
+  }
+}
+
+var grid = document.getElementById("products");
+function render(filter) {
+  grid.innerHTML = "";
+  var shown = 0;
+  products.forEach(function (p) {
+    if (filter !== "all" && typeOf(p[1]) !== filter) return;
+    shown++;
+    var card = document.createElement("article");
+    card.className = "product";
+    var icon = document.createElement("div");
+    icon.className = "game-icon";
+    icon.textContent = iconOf(p[1]);
+    var title = document.createElement("h3");
+    title.textContent = p[1];
+    var price = document.createElement("div");
+    price.className = "price";
+    price.textContent = money(p[2]);
+    var btn = document.createElement("button");
+    btn.className = "buy";
+    btn.textContent = "Tanlash";
+    btn.onclick = function () { pick(p); };
+    card.append(icon, title, price, btn);
+    grid.appendChild(card);
+  });
+  if (!shown) {
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = "Hozircha mahsulot yo‘q";
+    grid.appendChild(e);
+  }
+}
+
+document.querySelectorAll(".cat").forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll(".cat").forEach(function (x) { x.classList.remove("active"); });
+    b.classList.add("active");
+    render(b.dataset.f);
+  };
+});
+document.getElementById("top").onclick = function () { send({ a: "topup" }); };
+render("all");
 </script>
 </body>
 </html>
