@@ -98,8 +98,13 @@ var balance = data.b || 0;
 var products = data.p || [];
 
 function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so’m"; }
-function typeOf(name) { return /stars|premium|steam|bigo/i.test(name) ? "service" : "game"; }
-function iconOf(name) {
+function typeOf(p) {
+  if (p[3]) return p[3];
+  return /stars|premium|steam|bigo/i.test(p[1]) ? "service" : "game";
+}
+function iconOf(p) {
+  if (p[4]) return p[4];
+  var name = p[1];
   if (/pubg/i.test(name)) return "🎮";
   if (/free ?fire/i.test(name)) return "💎";
   if (/legends/i.test(name)) return "⚔️";
@@ -138,13 +143,13 @@ function render(filter) {
   grid.innerHTML = "";
   var shown = 0;
   products.forEach(function (p) {
-    if (filter !== "all" && typeOf(p[1]) !== filter) return;
+    if (filter !== "all" && typeOf(p) !== filter) return;
     shown++;
     var card = document.createElement("article");
     card.className = "product";
     var icon = document.createElement("div");
     icon.className = "game-icon";
-    icon.textContent = iconOf(p[1]);
+    icon.textContent = iconOf(p);
     var title = document.createElement("h3");
     title.textContent = p[1];
     var price = document.createElement("div");
