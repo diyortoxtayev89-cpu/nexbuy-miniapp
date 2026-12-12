@@ -126,8 +126,14 @@ function notify(message) {
 }
 
 function send(obj) {
-  if (tg) { tg.sendData(JSON.stringify(obj)); }
-  else { notify("Bu faqat Telegram ichida ishlaydi"); }
+  if (!tg) { notify("Bu faqat Telegram ichida ishlaydi"); return; }
+  if (data.u) {
+    var param = obj.a === "topup" ? "topup" : "buy_" + obj.pid;
+    tg.openTelegramLink("https://t.me/" + data.u + "?start=" + param);
+    setTimeout(function () { tg.close(); }, 300);
+  } else {
+    tg.sendData(JSON.stringify(obj));
+  }
 }
 
 function pick(p) {
@@ -167,7 +173,7 @@ function render(filter) {
   if (!shown) {
     var e = document.createElement("div");
     e.className = "empty";
-    e.textContent = noData ? "Do‘konni botdagi 🛍 Do‘kon tugmasi orqali oching" : "Hozircha mahsulot yo‘q";
+    e.textContent = noData ? "Do‘konni ochish uchun botga /start yuboring" : "Hozircha mahsulot yo‘q";
     grid.appendChild(e);
   }
 }
