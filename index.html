@@ -93,7 +93,9 @@ function decode() {
 }
 
 var demo = { b: 15000, p: [[1, "PUBG 60 UC", 4000], [2, "Free Fire 100 olmos", 3000], [3, "Mobile Legends 86 olmos", 5000], [4, "Telegram Stars 50", 12000]] };
-var data = decode() || demo;
+var data = decode();
+var noData = !data;
+if (noData) data = { b: 0, p: [] };
 var balance = data.b || 0;
 var products = data.p || [];
 
@@ -165,7 +167,7 @@ function render(filter) {
   if (!shown) {
     var e = document.createElement("div");
     e.className = "empty";
-    e.textContent = "Hozircha mahsulot yo‘q";
+    e.textContent = noData ? "Do‘konni botdagi 🛍 Do‘kon tugmasi orqali oching" : "Hozircha mahsulot yo‘q";
     grid.appendChild(e);
   }
 }
